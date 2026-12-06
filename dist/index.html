@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru" data-page="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f4">
+  <meta name="description" content="ВОЛНА — трикотажные носки приглушённых оттенков. Каталог, выбор размера и просмотр в 3D.">
+  <title>ВОЛНА — трикотажные носки</title>
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="preload" as="image" href="./assets/moss.webp">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./entrance.css">
+  <script src="./theme.js"></script>
+  <script type="module" src="./shop.js"></script>
+  <script defer src="./entrance.js"></script>
+</head>
+<body>
+  <section class="sock-portal" id="sock-portal" aria-label="Вход в магазин" data-mode="loading">
+    <img class="sock-still" src="./assets/entrance.webp" alt="" width="640" height="680" decoding="async">
+    <canvas id="sock-canvas" role="img" aria-label="Вязаный 3D-носок. Перетащите его или нажимайте клавиши со стрелками, чтобы повернуть." tabindex="0"></canvas>
+    <button class="sock-entry" type="button" id="sock-entry">
+      <span class="sock-entry-dot" aria-hidden="true"></span>
+      <span class="sock-entry-label">Залезть</span>
+    </button>
+    <div class="sock-curtain" id="sock-curtain" aria-hidden="true"></div>
+  </section>
+  <div class="storefront" id="storefront">
+  <a class="skip" href="#store-title">К содержимому</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="./" class="wordmark" aria-label="ВОЛНА, главная">ВОЛНА<span>.</span></a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="./" aria-current="page">Главная</a>
+        <a href="./catalog.html" data-nav="catalog">Каталог</a>
+        <a href="./studio.html" data-nav="studio">Просмотр в 3D</a>
+        <a href="./custom.html" data-nav="custom">Свой принт</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="search-open" type="button" aria-label="Поиск по каталогу"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg></button>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему">
+          <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+        <button class="bag-button" id="cart-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-label">Корзина</span><span class="count" id="cart-count">0</span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="store-title">
+      <div class="hero-copy">
+        <p class="kicker" data-intro style="--enter-delay: 225ms">Базовая коллекция</p>
+        <h1 id="store-title" tabindex="-1" data-intro style="--enter-delay: 300ms">Носки на<br>каждый день</h1>
+        <p class="hero-description" data-intro style="--enter-delay: 410ms">Четыре приглушённых оттенка. Мягкая вязка, короткое голенище и плотная манжета.</p>
+        <div class="hero-actions" data-intro style="--enter-delay: 510ms">
+          <a class="button button-primary" href="./catalog.html">Смотреть каталог</a>
+          <a class="button button-outline" href="./studio.html">Просмотр в 3D</a>
+        </div>
+      </div>
+      <figure class="hero-scene" data-intro style="--enter-delay: 30ms">
+        <img id="hero-product-art" src="./assets/moss.webp" alt="" width="720" height="720" fetchpriority="high">
+        <figcaption class="stage-caption">
+          <div id="hero-colorways" class="swatches" role="group" aria-label="Цвет носков"></div>
+          <span id="hero-color" aria-live="polite">Мох</span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="home-collection wrap" aria-labelledby="collection-title" data-reveal>
+      <div class="section-head">
+        <h2 id="collection-title">Базовые оттенки</h2>
+        <a class="text-link" href="./catalog.html">Весь каталог</a>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a href="./" class="wordmark" aria-label="ВОЛНА, главная">ВОЛНА<span>.</span></a>
+      <p>Демо-витрина. Цены и ассортимент приведены для примера.</p>
+      <a class="text-link" href="./catalog.html">Каталог</a>
+    </div>
+  </footer>
+  <dialog id="search-dialog" class="modal" aria-labelledby="search-title">
+    <button type="button" class="close" data-close aria-label="Закрыть">×</button>
+    <h2 id="search-title">Поиск</h2>
+    <form id="search-form">
+      <label for="search-input">Название, цвет или тип</label>
+      <input id="search-input" type="search" placeholder="Например, бег или графит" maxlength="80" required>
+      <button class="button button-primary full" type="submit">Найти</button>
+    </form>
+  </dialog>
+  <dialog id="product-dialog" class="modal product-modal" aria-labelledby="product-title">
+    <button type="button" class="close" data-close aria-label="Закрыть">×</button>
+    <div id="product-detail"></div>
+  </dialog>
+  <dialog id="cart-dialog" class="modal drawer" aria-labelledby="cart-title">
+    <button type="button" class="close" data-close aria-label="Закрыть корзину">×</button>
+    <h2 id="cart-title">Корзина</h2>
+    <div id="cart-items"></div>
+    <div id="cart-footer" hidden>
+      <div class="cart-total"><span>Итого</span><strong id="cart-total"></strong></div>
+      <div class="cart-actions">
+        <button class="button button-primary full" id="checkout-open" type="button">Заказать на сайте</button>
+        <button class="button full" id="cart-download" type="button">Скачать список покупок</button>
+      </div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  </div>
+</body>
+</html>
